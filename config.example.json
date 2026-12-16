@@ -1,0 +1,111 @@
+{
+  "equipos_autorizados": [
+    "WORKSTATION-01"
+  ],
+  "python": "",
+  "acciones": {
+    "vat_report": {
+      "descripcion": "Example VAT indicators report, full flow (downloads, report, per-user files and emails). No calendar: from the first day of the month to today, or the fecha_inicial / fecha_final range.",
+      "pasos": [
+        {
+          "nombre": "VAT report",
+          "script": "C:\\path\\to\\bots\\vat_report\\src\\main.py",
+          "argumentos_fijos": [
+            "--no-ingresar-fecha",
+            "--download-reports",
+            "--merge-files",
+            "--send-mails"
+          ],
+          "parametros_fecha": [
+            "fecha_inicial",
+            "fecha_final"
+          ],
+          "timeout_minutos": 30,
+          "fechas_por_defecto": {
+            "fecha_inicial": "inicio_mes_creacion",
+            "fecha_final": "creacion"
+          }
+        }
+      ]
+    },
+    "daily_posting": {
+      "descripcion": "Example daily flow in a single script: downloads, posting, closing cases and the summary email. fecha (dd/mm/aaaa) is the posting date (without it, the order creation day).",
+      "pasos": [
+        {
+          "nombre": "Daily posting flow",
+          "script": "C:\\path\\to\\bots\\daily_posting\\src\\main.py",
+          "timeout_minutos": 300,
+          "argumentos_fijos": [
+            "--download-inputs",
+            "--generate-final-report",
+            "--run-posting",
+            "--close-cases",
+            "--send-mail"
+          ],
+          "parametros_fecha": [
+            "fecha"
+          ],
+          "fechas_por_defecto": {
+            "fecha": "creacion"
+          }
+        }
+      ]
+    },
+    "close_cases_only": {
+      "descripcion": "Example partial flow: only closes the cases (no downloads, no email). Booleans in parametros_permitidos become --flag / --no-flag.",
+      "pasos": [
+        {
+          "nombre": "Close cases",
+          "script": "C:\\path\\to\\bots\\daily_posting\\src\\main.py",
+          "timeout_minutos": 60,
+          "argumentos_fijos": [
+            "--no-download-inputs",
+            "--no-generate-final-report",
+            "--no-run-posting",
+            "--close-cases",
+            "--no-send-mail"
+          ],
+          "parametros_permitidos": [
+            "send_mail"
+          ],
+          "parametros_fecha": [
+            "fecha"
+          ],
+          "fechas_por_defecto": {
+            "fecha": "creacion"
+          }
+        }
+      ]
+    },
+    "reconciliation_chain": {
+      "descripcion": "Example of two chained steps: the second one runs only if the first finishes with exit code 0.",
+      "pasos": [
+        {
+          "nombre": "Reconciliation - report",
+          "script": "C:\\path\\to\\bots\\reconciliation\\src\\main.py",
+          "argumentos_fijos": [
+            "--download-report",
+            "--process-file"
+          ],
+          "parametros_fecha": [
+            "fecha_inicial",
+            "fecha_final"
+          ],
+          "timeout_minutos": 240,
+          "fechas_por_defecto": {
+            "fecha_inicial": "inicio_mes_creacion",
+            "fecha_final": "creacion"
+          }
+        },
+        {
+          "nombre": "Reconciliation - details",
+          "script": "C:\\path\\to\\bots\\reconciliation\\src\\get_details.py",
+          "argumentos_fijos": [
+            "--get-details"
+          ],
+          "timeout_minutos": 90
+        }
+      ]
+    }
+  }
+}
